@@ -24,7 +24,7 @@ Türkçe kelime haznenizi zorlayacak, dinamik mekaniklere ve eğlenceli jokerler
 | :---: | :---: | :---: |
 | ![Ana Menü](docs/screenshots/image2.png) | ![Oyun](docs/screenshots/image4.png) | ![Skor](docs/screenshots/image5.png) |
 
-*(Görseller temsilidir, `docs/screenshots` klasöründe daha fazlasını bulabilirsiniz.)*
+
 
 ## 🛠️ Kurulum
 
