@@ -1,0 +1,57 @@
+# Flutter related
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+
+# Android related
+.gradle/
+local.properties
+**/Android/sdk/
+*.keystore
+*.jks
+*.properties
+flutter_export_environment.sh
+android/**/generated/
+
+# iOS related
+ios/.generated/
+ios/Flutter/App.framework
+ios/Flutter/Flutter.framework
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+Pods/
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+xcuserdata/
+
+# Web related
+build/web/
+
+# IDE related
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+
+# OS related
+.DS_Store
+Thumbs.db
+
+# Documentation related (LaTeX auxiliary files)
+*.aux
+*.log
+*.toc
+*.out
+*.synctex.gz
+*.blg
+*.bbl
+*.fdb_latexmk
+*.fls

@@ -1,0 +1,294 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage[utf8]{inputenc}
+\usepackage[turkish]{babel}
+\usepackage{float}
+\usepackage{lipsum} % Yer tutucu metinler için, raporu uzatırken kendi metinlerinizi yazabilirsiniz.
+\usepackage{listings}
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{
+  language=Java,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{mauve},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=3
+}
+
+\begin{document}
+\shorthandoff{=}
+\title{Word Crush Mobil Oyunu: Proje Raporu\\
+% Rapor en az 4 sayfa olmalı. Bu nedenle görsellerinizi, algoritmalarınızı ve kod açıklamalarınızı detaylıca eklemeniz önemlidir.
+}
+
+\author{\IEEEauthorblockN{1\textsuperscript{st} Sadık Gölpek}
+\IEEEauthorblockA{\textit{Bilgisayar Mühendisliği Bölümü} \\
+\textit{Kocaeli Üniversitesi}\\
+Kocaeli, Türkiye \\
+Öğrenci No: 230201040}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Ali Kılınç}
+\IEEEauthorblockA{\textit{Bilgisayar Mühendisliği Bölümü} \\
+\textit{Kocaeli Üniversitesi}\\
+Kocaeli, Türkiye \\
+Öğrenci No: 230201065}
+}
+
+\maketitle
+
+\begin{abstract}
+Bu projede mobil programlama kullanılarak "Word Crush" adında kelime tabanlı bir oyun geliştirilmiştir. Oyuncu, iki boyutlu grid üzerinde Türkçe dil kurallarına uygun olarak üretilmiş harfleri birleştirerek anlamlı kelimeler oluşturmaktadır. Proje kapsamında dinamik arayüz tasarımı, karmaşık kelime eşleştirme algoritmaları, joker ve combo sistemleri ile veritabanı işlemleri gerçekleştirilmiştir. Bu rapor, projenin tasarımını, oyun algoritmalarını ve kullanıcı arayüzü bileşenlerini detaylı olarak açıklamaktadır.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Mobil Programlama, Word Crush, Oyun Geliştirme, Algoritma, Arayüz Tasarımı.
+\end{IEEEkeywords}
+
+\section{Giriş}
+Günümüzde mobil oyunlar, kullanıcıların boş vakitlerini değerlendirirken aynı zamanda zihinsel becerilerini geliştirmelerine olanak tanıyan önemli araçlardan biri haline gelmiştir. Bu proje kapsamında, oyuncunun kelime bilgisini ve stratejik düşünme yeteneğini zorlayacak "Word Crush" isimli mobil uygulama tasarlanıp geliştirilmiştir.
+
+Oyun, iki boyutlu bir grid yapısından oluşmaktadır. Bu grid, satır ve sütunlardan meydana gelen kare bir yapıdadır. Her kare içerisinde bir harf bulunmaktadır ve oyuncu bu harfleri kullanarak kelime oluşturmaktadır. Uygulamanın geliştirilmesinde temel amaçlar şunlardır: Mobil programlama konusunda bilgi ve beceri kazanılması, oyun geliştirme ve uygulama oluşturma becerisinin artırılması ve dinamik özelliklere sahip bir program geliştirilebilmesidir.
+
+Oyun, Türkçe harf frekanslarına dayalı dinamik bir yapıya sahiptir. Oyuncular kısıtlı hamle sayıları içerisinde en yüksek puana ulaşmaya çalışırken aynı zamanda market, joker ve combo mekanikleri gibi oyun içi özelliklerle daha zengin bir oyun deneyimi yaşamaktadır. Projede kullanıcı dostu bir arayüz sunulması temel alınmıştır. Geliştirilen oyun modern mobil platformlar için hedeflenmiştir.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.45\columnwidth}
+  \centering
+  \includegraphics[width=\linewidth]{image2.png}
+  \caption{Flutter}
+\end{minipage}%
+\hfill
+\begin{minipage}{0.45\columnwidth}
+  \centering
+  \includegraphics[width=\linewidth]{image3.png}
+  \caption{Android Studio}
+\end{minipage}
+\end{figure}
+
+\section{Sistem Mimarisi ve Tasarım}
+
+\subsection{Uygulama Yapısı ve Ana Ekran}
+Uygulama, temel olarak giriş ekranı, ana menü, oyun grid ekranı ve skor tablosundan oluşmaktadır. Oyun ilk açıldığında oyuncudan bir kullanıcı adı girmesi istenir ve daha sonraki girişlerde bu isim saklanarak otomatik tanınır. Ana ekran, kullanıcının oyun ile ilgili tüm işlemleri gerçekleştirebileceği merkez ekrandır ve "Yeni Oyun", "Skor Tablosu", "Market" seçeneklerini barındırır.
+
+Kullanıcı "Yeni Oyun" butonuna tıkladığında oyun ayarlarının seçileceği ekran açılır. Bu ekranda zorluk seviyelerine göre grid boyutları ve hamle sayıları sunulmaktadır:
+\begin{itemize}
+    \item \textbf{Kolay Seviye:} 10x10 Grid ve 25 Hamle
+    \item \textbf{Orta Seviye:} 8x8 Grid ve 20 Hamle
+    \item \textbf{Zor Seviye:} 6x6 Grid ve 15 Hamle
+\end{itemize}
+Oyuncu her kelime oluşturduğunda (hatalı veya doğru), hamle sayısından bir azalma meydana gelmektedir.
+
+\subsection{Skor Tablosu ve Market Sistemi}
+Skor tablosu, oyuncunun gelişimini ve performansını analiz etmesi için tasarlanmıştır. Skor tablosunun üst kısmında toplam oynanan oyun sayısı, en yüksek puan, ortalama puan, toplam bulunan kelime sayısı, en uzun kelime ve toplam oyun süresi gibi genel özet veriler yer alır. Alt kısımda ise geçmiş oyunların tarih, grid boyutu, puan ve kelime detayları sıralanır.
+
+Market bölümünde ise oyun içerisinde kullanılabilecek joker özellikleri oyun içi altın kullanılarak satın alınabilir. Projede gerçek para sistemi bulunmayıp, oyuncuya özellikleri test edebilmesi için başlangıçta yüksek miktarda altın tanımlanmıştır.
+
+\subsection{Harf Üretim Algoritması}
+Oyunun temelinde harflerin tamamen rastgele değil, Türkçe'deki kullanım sıklıklarına göre üretilmesi yatmaktadır. Bu sayede grid üzerinde sürekli olarak anlamlı kelimelerin bulunması garantilenmiştir. Harfler şu frekanslara göre oluşturulmaktadır:
+\begin{itemize}
+    \item \textbf{Yüksek Sıklık:} A, E, İ, L, R, N
+    \item \textbf{Orta Sıklık:} K, M, T, S, Y, D
+    \item \textbf{Düşük Sıklık:} J, Ğ, F, V vb.
+\end{itemize}
+
+% ÖRNEK GÖRSEL EKLEME
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=0.6\columnwidth]{image4.png}}
+\caption{Word Crush Ana Menü Tasarımı.}
+\label{fig:ana_menu}
+\end{figure}
+
+\section{Oyun Mekanikleri}
+
+\subsection{Kelime Seçimi ve Komşuluk Kuralı}
+Oyuncu kelime oluşturmak için grid üzerinde bulunan herhangi bir harfi seçerek başlar ve harf görsel olarak vurgulanır. Oyuncu parmağını sürükleyerek yalnızca komşu harflere geçebilir. Komşuluk; yukarı, aşağı, sağ, sol ve çapraz (sağ üst, sağ alt, sol üst, sol alt) olmak üzere toplam 8 farklı yönü kapsamaktadır. Bir harf aynı kelime içerisinde yalnızca bir kez kullanılabilir ve minimum 3 harfli kelimeler geçerli kabul edilmektedir.
+
+\subsection{Puanlama Sistemi}
+Oluşturulan kelime sözlükte bulunuyorsa, kelime geçerli kabul edilir ve harfler patlatılır. Her harfin belirli bir puanı vardır ve kelimenin puanı bu harflerin toplamıdır. Örneğin A, E, K, L, N harfleri 1 puan; B, D, M, Y harfleri 3 puan; Ç, Ş, Z harfleri 4 puan; F, Ö, V harfleri 7 puan; Ğ 8 puan ve J 10 puandır. Örnek olarak "SORU" kelimesi (S:2 + O:2 + R:1 + U:2) toplamda 7 puan kazandırır.
+
+\subsection{Harf Patlatma ve Combo Sistemi}
+Geçerli bir kelime oluşturulduğunda, seçilen harfler oyun alanından kaldırılır. Yerçekimi mantığı ile üstteki harfler aşağı doğru düşer ve boş kalan alanlara üstten yeni harfler üretilir. "Combo Mekaniği" ise oyuncuyu uzun kelimeler bulmaya teşvik eder. Oluşturulan ana kelimenin içinde 3 harf veya daha uzun anlamlı alt kelimeler varsa, bu kelimelerin de puanı ana puana eklenir. Örneğin "SARI" kelimesi bulunduğunda, içinde "ARI" kelimesi de olduğu için oyuncu 2 kat combo puanı kazanır.
+
+\subsection{Jokerler ve Özel Güçler}
+Oyunda uzun kelimeler oluşturan oyunculara özel güçler verilmektedir:
+\begin{itemize}
+    \item \textbf{4 Harf (Satır Temizleme):} Bulunduğu satırı yok eder.
+    \item \textbf{5 Harf (Alan Patlatma):} Çevresindeki komşu harfleri yok eden bomba simgesidir.
+    \item \textbf{6 Harf (Sütun Temizleme):} Bulunduğu sütunu yok eder.
+    \item \textbf{7+ Harf (Mega Patlatma):} 2 birim çevresindeki tüm harfleri patlatır.
+\end{itemize}
+
+Bunun dışında Marketten alınabilen Jokerler de oyun ekranının altında aktif edilebilir:
+\begin{itemize}
+    \item \textbf{Balık (100 Altın):} Gridde rastgele harfleri yok eder.
+    \item \textbf{Tekerlek (200 Altın):} Seçilen harfin bulunduğu satır ve sütunu temizler.
+    \item \textbf{Lolipop Kırıcı (75 Altın):} Seçilen tek bir harfi yok eder.
+    \item \textbf{Serbest Değiştirme (125 Altın):} Birbirine temas eden iki harfin yerini değiştirir.
+    \item \textbf{Harf Karıştırma (300 Altın):} Griddeki harfleri rastgele karıştırır.
+    \item \textbf{Parti Güçlendiricisi (400 Altın):} Griddeki tüm harfleri yok eder ve yenilerini düşürür.
+\end{itemize}
+
+\begin{figure}[H]
+\centerline{\includegraphics[width=0.6\columnwidth]{image5.png}}
+\caption{Oyun İçi Grid Görünümü ve Harf Seçimi.}
+\label{fig:oyun_ekrani}
+\end{figure}
+
+\section{Algoritma ve Veri Yapıları}
+
+Oyun boyunca gerçekleştirilen en önemli arka plan işlemi, her hamle sonrası grid üzerinde anlamlı bir kelime kalıp kalmadığının analiz edilmesidir.
+
+\subsection{Kelime Tarama (Word Search) ve Deadlock Algoritması}
+Her hamle sonrası, grid üzerindeki tüm hücreler taranarak olası anlamlı kelimeler aranır. Sistem, grid üzerinde en az 1 anlamlı kelime kalıp kalmadığını kontrol eder. Bu işlem arka planda Derinlik Öncelikli Arama (DFS) veya benzeri graflarda arama algoritmaları kullanılarak, sözlükteki kelimelerle grid üzerindeki komşuluk kombinasyonlarının karşılaştırılması prensibiyle çalışır.
+
+Eğer hamle sonrası gridde geçerli hiçbir kelime kalmamışsa, sistem oyuncuya yansıtmadan otomatik karıştırma veya kontrollü harf yerleştirme mekanizmalarından birini devreye sokarak oyunun tıkanmasını (deadlock) önler. Tespit edilen geçerli kelime sayısı oyun ekranının üst kısmında gösterilir.
+
+\subsection{Oyun Bitirme Koşulları}
+Oyun iki ana durumda sona erer:
+\begin{enumerate}
+    \item Oyuncunun hamle sayısı tamamen bittiğinde oyun otomatik olarak sonlanır. Mevcut skor tabloya kaydedilir ve ana ekrana dönülür.
+    \item Oyuncu geri tuşuna basarak oyundan çıkmak istediğinde "Çıkmak istediğinize emin misiniz?" uyarısı belirir. "Evet" seçildiğinde oyun o anki skoruyla bitirilir.
+\end{enumerate}
+
+\subsection{Örnek Kod Akışı}
+Aşağıda kelime doğrulama fonksiyonunun temel mantığını gösteren örnek bir algoritma akışı yer almaktadır. Bu sistem, oyunun bel kemiğini oluşturmaktadır.
+
+\begin{algorithmic}[1]
+\STATE \textbf{Fonksiyon} KelimeKontrol($secilenKelime$, $Sozluk$)
+\IF{$secilenKelime \in Sozluk$ \AND $Uzunluk(secilenKelime) \geq 3$}
+    \STATE $puan \leftarrow$ PuanHesapla($secilenKelime$)
+    \STATE $comboKelimeler \leftarrow$ AltKelimeleriBul($secilenKelime$, $Sozluk$)
+    \FOR{\textbf{her} $altKelime \in comboKelimeler$}
+        \STATE $puan \leftarrow puan +$ PuanHesapla($altKelime$)
+    \ENDFOR
+    \STATE SkoruGuncelle($puan$)
+    \STATE HarfleriYokEtVeDusur()
+    \STATE $ozelGuc \leftarrow$ OzelGucHesapla($Uzunluk(secilenKelime)$)
+    \IF{$ozelGuc \neq NULL$}
+        \STATE OzelGucSimgesiYerlestir($ozelGuc$)
+    \ENDIF
+    \STATE YeniHarfleriUretVeDoldur()
+\ELSE
+    \STATE SecimiIptalEtVeHarfleriEskiHalineGetir()
+\ENDIF
+\STATE $HamleSayisi \leftarrow HamleSayisi - 1$
+\STATE OynanabilirSayi $\leftarrow$ GridKelimeTaramasi()
+\IF{OynanabilirSayi $== 0$}
+    \STATE GridKaristirVeyaYenile()
+\ENDIF
+\IF{$HamleSayisi == 0$}
+    \STATE OyunuBitirVeSkoruKaydet()
+\ENDIF
+\end{algorithmic}
+
+\section{Kod Analizi ve Algoritma Gerçeklemesi}
+
+Proje geliştirilirken Dart dili ve Flutter framework'ü kullanılmış olup, sistemin temelini oluşturan algoritmalar `GameProvider` sınıfı içerisinde yönetilmiştir. Bu bölümde oyunun kritik algoritmalarının kod seviyesindeki incelemesine yer verilmiştir.
+
+\subsection{Derinlik Öncelikli Arama (DFS) ile Kelime Kontrolü}
+Sistemde her hamle sonrasında grid üzerinde oynanabilir anlamlı kelimelerin kalıp kalmadığının tespiti Derinlik Öncelikli Arama (DFS) algoritması kullanılarak yapılmaktadır. Bu sayede olası bir tıkanma (deadlock) önceden algılanmaktadır.
+
+\begin{lstlisting}
+bool _dfsCheck(int r, int c, String current, List<Offset> visited) {
+  String nextWord = current + grid[r][c].letter;
+  if (!_wordService.isValidPrefix(nextWord)) return false;
+  if (nextWord.length >= 3 && _wordService.isValidWord(nextWord)) 
+    return true;
+  if (nextWord.length >= 8) return false;
+  
+  visited.add(Offset(r.toDouble(), c.toDouble()));
+  for (int dr = -1; dr <= 1; dr++) {
+    for (int dc = -1; dc <= 1; dc++) {
+      int nr = r + dr;
+      int nc = c + dc;
+      if (nr >= 0 && nr < gridSize && nc >= 0 && nc < gridSize &&
+          !visited.contains(Offset(nr.toDouble(), nc.toDouble()))) {
+        if (_dfsCheck(nr, nc, nextWord, List.from(visited))) 
+          return true;
+      }
+    }
+  }
+  return false;
+}
+\end{lstlisting}
+Yukarıdaki algoritmada, hücreden başlayarak 8 komşu yöne özyinelemeli (recursive) bir şekilde gidilmektedir. \texttt{isValidPrefix} kontrolü ile sözlükte bulunmayan anlamsız öneklerde dallanma erken kesilerek (pruning) performans artışı sağlanmıştır.
+
+\subsection{Yerçekimi ve Animasyon Mekaniği}
+Oyuncu başarılı bir kelime oluşturup harfleri patlattığında, üstteki harflerin yerçekimi etkisiyle aşağı düşmesi sağlanmaktadır. Düşen harflerin bıraktığı boşluklara ise Türkçe harf frekanslarına uygun yeni harfler doldurulmaktadır.
+
+\begin{lstlisting}
+void _applyGravity() {
+  for (int c = 0; c < gridSize; c++) {
+    List<GridCell> column = [];
+    // Sutundaki dolu hucreleri alttan uste dogru topla
+    for (int r = gridSize - 1; r >= 0; r--) {
+      if (grid[r][c].letter != "") {
+        column.add(grid[r][c]);
+      }
+    }
+    // Bosluklari yeni uretilen hucrelerle doldur
+    while (column.length < gridSize) {
+      GridCell newCell = _getRandomCell();
+      newCell.isDropping = true;
+      column.add(newCell);
+    }
+    // Guncellenmis sutunu grid'e yerlestir
+    for (int r = 0; r < gridSize; r++) {
+      grid[gridSize - 1 - r][c] = column[r];
+    }
+  }
+  notifyListeners();
+}
+\end{lstlisting}
+Yerçekimi algoritması sütun tabanlı çalışır. Boşalan hücrelerin yerini, üstlerinde bulunan harfler aşağı kayarak doldurur. Boş kalan en üst satırlara ise \texttt{\_getRandomCell} fonksiyonu ile Türkçe dil bilgisine uygun yeni rastgele harfler atanır.
+
+\subsection{Güvenli Grid Oluşturma}
+Grid ilk açıldığında tamamen çözümsüz gelmemesi için, sistem rastgele harfleri dağıttıktan sonra en az bir geçerli kelimenin varlığını doğrular. Eğer grid üzerinde anlamlı kelime yoksa, sözlükten rastgele kelimeler çekilerek grid içine "saklanır".
+
+\begin{lstlisting}
+void _generateGrid() {
+  grid = List.generate(
+      gridSize, (r) => List.generate(gridSize, (c) => _getRandomCell()));
+
+  // En az 1 kelime olacak sekilde sozlukten kelime(ler) yerlestir
+  if (!_hasPossibleWords()) {
+    _plantWordsIntoGrid();
+  }
+
+  // Guvenlik -- hala kelime yoksa tekrar dene
+  int retries = 0;
+  while (!_hasPossibleWords() && retries < 20) {
+    grid = List.generate(
+        gridSize, (r) => List.generate(gridSize, (c) => _getRandomCell()));
+    _plantWordsIntoGrid();
+    retries++;
+  }
+  _updatePossibleWordCount();
+}
+\end{lstlisting}
+Bu fonksiyon, oyuncunun oyuna başlar başlamaz kilitlenmesini engellemek için tasarlanmıştır.
+
+\section{Sonuç}
+Geliştirilen uygulama, bir mobil oyunda bulunması gereken grafik arayüz (UI) prensipleri ve kompleks arka plan algoritmalarını başarılı bir şekilde bir araya getirmiştir. Türkçe sözlük taraması ve harf frekanslarına uygun harf üretim algoritmaları sistemin sorunsuz çalışmasını sağlamıştır. "Word Crush" projesi, mobil platformda yazılım mimarisi, veri yapıları ve algoritmaların etkin kullanımına başarılı bir örnek teşkil etmektedir.
+
+\begin{thebibliography}{00}
+\bibitem{b1} Android/Flutter Geliştirici Dokümantasyonu, [Online]. Available: https://flutter.dev/docs / https://developer.android.com
+\bibitem{b2} Yazılım Laboratuvarı II - Proje 2 Kılavuzu, Kocaeli Üniversitesi Bilgisayar Mühendisliği Bölümü, 2026.
+\end{thebibliography}
+
+\end{document}
